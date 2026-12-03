@@ -32,6 +32,8 @@ updates:
       npm-minor-and-patch:
         patterns:
           - "*"
+        exclude-patterns:
+          - "govuk-markdown"
         update-types:
           - "minor"
           - "patch"

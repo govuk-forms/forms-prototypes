@@ -48,7 +48,7 @@ router.get('/form-designer/pages/new', function (req, res) {
 ============== */
 
 // Edit answer type - display
-router.get('/form-designer/pages/:pageId(\\d+)/edit-answer-type', function (req, res) {
+router.get('/form-designer/pages/:pageId/edit-answer-type', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -67,7 +67,7 @@ router.get('/form-designer/pages/:pageId(\\d+)/edit-answer-type', function (req,
   })
 })
 // Route used to find correct next step - answer type > settings page || edit question page
-router.post('/form-designer/pages/:pageId(\\d+)/edit-answer-type', function (req, res) {
+router.post('/form-designer/pages/:pageId/edit-answer-type', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -134,7 +134,7 @@ router.post('/form-designer/pages/:pageId(\\d+)/edit-answer-type', function (req
 
 /* START selection from a list of options */
 // Edit answer type settings - display
-router.get('/form-designer/pages/:pageId(\\d+)/edit-select-question', function (req, res) {
+router.get('/form-designer/pages/:pageId/edit-select-question', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -153,7 +153,7 @@ router.get('/form-designer/pages/:pageId(\\d+)/edit-select-question', function (
   })
 })
 // Edit answer type settings - route to what is your question page for select from list answer type
-router.post('/form-designer/pages/:pageId(\\d+)/edit-select-question', function (req, res) {
+router.post('/form-designer/pages/:pageId/edit-select-question', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -203,7 +203,7 @@ router.post('/form-designer/pages/:pageId(\\d+)/edit-select-question', function 
 
 /* START secondary answer type settings */
 // Edit answer type settings - display
-router.get('/form-designer/pages/:pageId(\\d+)/edit-settings', function (req, res) {
+router.get('/form-designer/pages/:pageId/edit-settings', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -230,7 +230,7 @@ router.get('/form-designer/pages/:pageId(\\d+)/edit-settings', function (req, re
   })
 })
 // Edit answer type settings - route used to find correct next step - settings page > edit question page
-router.post('/form-designer/pages/:pageId(\\d+)/edit-settings', function (req, res) {
+router.post('/form-designer/pages/:pageId/edit-settings', function (req, res) {
   var action = req.session.data.action
   // clear the action so it doesn't change the next page load
   req.session.data.action = undefined
@@ -382,7 +382,7 @@ router.post('/form-designer/pages/:pageId(\\d+)/edit-settings', function (req, r
 
 /* START editing question text and hint text */
 // Edit a user-created question
-router.get('/form-designer/pages/:pageId(\\d+)/edit', function (req, res) {
+router.get('/form-designer/pages/:pageId/edit', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -401,7 +401,7 @@ router.get('/form-designer/pages/:pageId(\\d+)/edit', function (req, res) {
   })
 })
 // Route used to find correct next step - edit question page > answer type
-router.post('/form-designer/pages/:pageId(\\d+)/edit', function (req, res) {
+router.post('/form-designer/pages/:pageId/edit', function (req, res) {
   var action = req.session.data.action
   // clear the action so it doesn't change the next page load
   req.session.data.action = undefined
@@ -482,7 +482,7 @@ router.post('/form-designer/pages/:pageId(\\d+)/edit', function (req, res) {
 
 /* START adding additional guidance */
 // Add additional guidance
-router.get('/form-designer/pages/:pageId(\\d+)/additional-guidance', function (req, res) {
+router.get('/form-designer/pages/:pageId/additional-guidance', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -505,7 +505,7 @@ router.get('/form-designer/pages/:pageId(\\d+)/additional-guidance', function (r
   })
 })
 // Add additional guidance text route
-router.post('/form-designer/pages/:pageId(\\d+)/additional-guidance', function (req, res) {
+router.post('/form-designer/pages/:pageId/additional-guidance', function (req, res) {
   var action = req.session.data.action
   // clear the action so it doesn't change the next page load
   req.session.data.action = undefined
@@ -574,7 +574,7 @@ router.post('/form-designer/pages/:pageId(\\d+)/additional-guidance', function (
 =========================== */
 
 // Check your question - middleware
-router.use('/form-designer/pages/:pageId(\\d+)/check-question', function (req, res, next) {
+router.use('/form-designer/pages/:pageId/check-question', function (req, res, next) {
 
   // remove empty pageData if there is only one object (pageIndex) in array
   const pages = req.session.data.pages.filter(element => {
@@ -593,7 +593,7 @@ router.use('/form-designer/pages/:pageId(\\d+)/check-question', function (req, r
 })
 
 // Check your question - display the page
-router.get('/form-designer/pages/:pageId(\\d+)/check-question', function (req, res) {
+router.get('/form-designer/pages/:pageId/check-question', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]
@@ -634,7 +634,7 @@ router.get('/form-designer/pages/:pageId(\\d+)/check-question', function (req, r
 })
 
 // Check your question - route used to find correct next step - edit question page > answer type
-router.post('/form-designer/pages/:pageId(\\d+)/check-question', function (req, res) {
+router.post('/form-designer/pages/:pageId/check-question', function (req, res) {
   var action = req.session.data.action
   // clear the action so it doesn't change the next page load
   req.session.data.action = undefined
@@ -678,7 +678,7 @@ router.post('/form-designer/pages/:pageId(\\d+)/check-question', function (req, 
 =================== */
 
 // Preview question - display
-router.get('/form-designer/pages/:pageId(\\d+)/preview-question', function (req, res) {
+router.get('/form-designer/pages/:pageId/preview-question', function (req, res) {
   var pageId = parseInt(req.params.pageId, 10)
   var pageIndex = pageId
   var pageData = req.session.data.pages[pageIndex]

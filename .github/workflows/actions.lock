@@ -3,4 +3,5 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/lint-workflows.yml': []
     '.github/workflows/trello_poster.yml': []

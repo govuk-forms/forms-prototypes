@@ -11,7 +11,7 @@
   "dependencies": {
     "@govuk-prototype-kit/common-templates": "3.0.1",
     "@govuk-prototype-kit/step-by-step": "3.0.0",
-    "@lfdebrux/nunjucks-markdown": "github:lfdebrux/govuk-prototype-kit-nunjucks-markdown-plugin#v0.0.3",
+    "@lfdebrux/nunjucks-markdown": "github:lfdebrux/govuk-prototype-kit-nunjucks-markdown-plugin#v0.0.4",
     "govuk-frontend": "6.6.0",
     "govuk-markdown": "^0.4.0",
     "govuk-prototype-kit": "13.20.7",

@@ -16,7 +16,7 @@
     "govuk-markdown": "^0.4.0",
     "govuk-prototype-kit": "13.20.7",
     "jquery": "^3.6.4",
-    "marked": "^4.2.12",
+    "marked": "^7.0.5",
     "notifications-node-client": "^8.5.0"
   }
 }

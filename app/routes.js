@@ -77,7 +77,7 @@ router.post('/example-2/save-progress-check', function (req, res) {
 // =====================================
 
 // Set a value to use in the back button to return to previous page
-router.use('/form-designer/*', function (req, res, next) {
+router.use('/form-designer/*splat', function (req, res, next) {
 
   const referer = req.headers.referer ?? '';
   // Should validate the referer URL is part of our application
@@ -674,9 +674,9 @@ postPreview = function (req, res) {
     }
   }
 }
-router.post('/form-designer/preview/:pageId(\\d+)', postPreview)
-router.post('/form-designer/preview/:pageId(\\d+).en', postPreview)
-router.post('/form-designer/preview/:pageId(\\d+).cy', postPreview)
+router.post('/form-designer/preview/:pageId', postPreview)
+router.post('/form-designer/preview/:pageId.en', postPreview)
+router.post('/form-designer/preview/:pageId.cy', postPreview)
 
 // Renders the new-tab page preview, set to a specific page
 getPreview = function (req, res) {
@@ -722,9 +722,9 @@ getPreview = function (req, res) {
     })
   }
 }
-router.get('/form-designer/preview/:pageId(\\d+)', getPreview)
-router.get('/form-designer/preview/:pageId(\\d+).en', getPreview)
-router.get('/form-designer/preview/:pageId(\\d+).cy', getPreview)
+router.get('/form-designer/preview/:pageId', getPreview)
+router.get('/form-designer/preview/:pageId.en', getPreview)
+router.get('/form-designer/preview/:pageId.cy', getPreview)
 
 
 /* =====
